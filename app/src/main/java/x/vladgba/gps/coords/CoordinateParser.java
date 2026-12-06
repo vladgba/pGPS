@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 /**
  * Reads a position typed in any supported format: decimal degrees, UTM, MGRS, a Plus Code, a
- * voice code, a text code or a geo: URI.
+ * voice code, a text code, a Maidenhead locator or a geo: URI.
  */
 public final class CoordinateParser {
 
@@ -34,6 +34,7 @@ public final class CoordinateParser {
         if (result == null) result = PlusCode.decode(text);
         if (result == null) result = Mgrs.parse(text);
         if (result == null) result = Utm.parse(text);
+        if (result == null) result = Maidenhead.decode(text);
         if (result == null && VoiceCode.looksLike(text)) {
             VoiceCode.Decoded d = VoiceCode.decode(text, refLat, refLon);
             if (d.ok()) result = new double[]{d.latitude, d.longitude};
