@@ -12,11 +12,17 @@ block is empty on purpose).
   used/in-view counts per constellation, TTFF, fix time and age.
 - **Coordinate formats** (Status tab, tap to copy): decimal degrees, DMS, degrees + decimal
   minutes, UTM, MGRS, British National Grid (OSGB36, Helmert datum shift, ~3–5 m), Plus
-  Codes and **voice codes**. Waypoints can be typed in any of them (or pasted as a `geo:` link).
+  Codes, Maidenhead locators and **voice codes**. Waypoints can be typed in any of them
+  (or pasted as a `geo:` link). The Status tab shows a 6-character Maidenhead locator;
+  Location codes shows 6 and 12-character variants. The 12-character variant follows the
+  common alternating base-10/base-24 extension; extensions beyond six
+  characters can differ between applications. Decoding returns the centre of the represented
+  cell, and Maidenhead locators have no checksum.
   The converters live in `coords/` with no Android dependency and were checked against an
   independent UTM implementation, the Ordnance Survey worked example and the official Open
   Location Code test vectors.
-- **Text code** (`coords/TextCode`, Tools → Location codes): the most compact form for
+- **Text code** (`coords/TextCode`, Tools → Location codes): a pGPS-specific, non-standard
+  format; the most compact form for
   messages, letters and digits, no separators. Crockford Base32 (0–9, A–Z without I L O U;
   case-insensitive, O→0, I/L→1). The length gives the precision and range:
 
@@ -29,7 +35,7 @@ block is empty on purpose).
   Example: Nevsky Cathedral `DGHXVKCPEY` (global, 10 m), `XSPB7H` (local). Every code ends
   in a 6–9 bit CRC, so any single wrong character is always detected; shared bare, as
   compact as possible.
-- **Voice code** (`coords/VoiceCode`, Tools tab): this app's own format for exchanging a
+- **Voice code** (`coords/VoiceCode`, Tools tab): a pGPS-specific, non-standard format for exchanging a
   position as one pronounceable word, by voice/radio, SMS/chat or QR. 64 consonant-vowel
   syllables (16 consonants × a e i o, 6 bits each), ~3 m cells, latitude/longitude bits
   interleaved so shared prefixes mean nearby places:
@@ -84,8 +90,9 @@ block is empty on purpose).
     screen off, then guides back along the same path in reverse: arrow to a breadcrumb ~15 m
     ahead, remaining distance along the trail, off-trail distance, trail map, and alerts when
     straying more than 30 m or on arrival.
-  - **Location codes**: text codes (10 m / 3 m) and voice codes for the current position or a
-    waypoint, with copy/share/QR, plus a decoder for received codes; see above.
+  - **Location codes**: Maidenhead locators, pGPS text codes (10 m / 3 m) and pGPS voice codes
+    for the current position or a waypoint, with copy/share/QR, plus a decoder for received
+    codes; see above.
   - **NMEA log**: live raw sentence log with pause and clear.
 - Menu: copy coordinates, open in a map app, share, keep screen on, clear assistance data
   (cold start, to measure TTFF).

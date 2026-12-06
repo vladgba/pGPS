@@ -7,6 +7,7 @@ import android.widget.Toast;
 
 import x.vladgba.gps.coords.BritishGrid;
 import x.vladgba.gps.coords.Mgrs;
+import x.vladgba.gps.coords.Maidenhead;
 import x.vladgba.gps.coords.PlusCode;
 import x.vladgba.gps.coords.Utm;
 import x.vladgba.gps.coords.TextCode;
@@ -45,6 +46,7 @@ public final class StatusPage implements Page {
     private final TextView mgrs;
     private final TextView bng;
     private final TextView plusCode;
+    private final TextView maidenhead;
     private final TextView voiceCode;
     private final TextView textCodeStandard;
     private final TextView textCodePrecise;
@@ -85,6 +87,7 @@ public final class StatusPage implements Page {
         latitudeDms = row(R.string.label_lat_dms);
         longitudeDms = row(R.string.label_lon_dms);
         section(R.string.section_formats);
+        maidenhead = copyRow(R.string.label_maidenhead);
         ddm = copyRow(R.string.label_ddm);
         utm = copyRow(R.string.label_utm);
         mgrs = copyRow(R.string.label_mgrs);
@@ -176,7 +179,7 @@ public final class StatusPage implements Page {
             fixTime.setText(Format.utc(loc.getTime()));
             fixAge.setText(Format.seconds(m.getFixAgeMs()));
         } else {
-            for (TextView v : new TextView[]{latitude, longitude, latitudeDms, longitudeDms, ddm, utm, mgrs, bng, plusCode, voiceCode, textCodeStandard, textCodePrecise,
+            for (TextView v : new TextView[]{latitude, longitude, latitudeDms, longitudeDms, ddm, utm, mgrs, bng, plusCode, maidenhead, voiceCode, textCodeStandard, textCodePrecise,
                     altitudeEllipsoid, horizontalAccuracy, verticalAccuracy, speed, speedAccuracy,
                     bearing, bearingAccuracy, fixTime, fixAge}) {
                 v.setText(Format.NONE);
@@ -188,7 +191,7 @@ public final class StatusPage implements Page {
         longitude.setAlpha(alpha);
         latitudeDms.setAlpha(alpha);
         longitudeDms.setAlpha(alpha);
-        for (TextView v : new TextView[]{ddm, utm, mgrs, bng, plusCode, voiceCode, textCodeStandard, textCodePrecise}) v.setAlpha(alpha);
+        for (TextView v : new TextView[]{ddm, utm, mgrs, bng, plusCode, maidenhead, voiceCode, textCodeStandard, textCodePrecise}) v.setAlpha(alpha);
 
         altitudeMsl.setText(Format.meters(mslAltitude(loc, nmea, nmeaFresh)));
         geoid.setText(nmeaFresh ? Format.meters(nmea.getGeoidSeparation()) : Format.NONE);
@@ -219,6 +222,7 @@ public final class StatusPage implements Page {
         bng.setText(g != null ? context.getString(R.string.format_two_lines, g.gridReference(), g.numeric())
                 : context.getString(R.string.format_outside_gb));
         plusCode.setText(PlusCode.encode(lat, lon, 11));
+        maidenhead.setText(Maidenhead.encode(lat, lon, 6));
         voiceCode.setText(VoiceCode.encode(lat, lon, VoiceCode.Tier.GLOBAL));
         textCodeStandard.setText(TextCode.encode(lat, lon, TextCode.Tier.GLOBAL_STANDARD));
         textCodePrecise.setText(TextCode.encode(lat, lon, TextCode.Tier.GLOBAL_PRECISE));

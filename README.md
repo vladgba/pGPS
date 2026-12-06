@@ -11,7 +11,7 @@ A GNSS toolbox for Android that shows what your phone's satellite receiver reall
 - **Recorder.** NMEA, CSV, GPX, KML and RINEX 3.04 logs, kept running with the screen off.
 - **Waypoints and navigation.** Save places, navigate with an arrow, average a position for a survey point, and **Backtrack** along a recorded trail.
 - **Range and triangulation.** Distances, bearings and the intersection of compass rays.
-- **Location codes.** Share a position as a short text code or a pronounceable voice code, or as a QR.
+- **Location codes.** Share a position as a standard Maidenhead locator, a pGPS-specific short text or pronounceable voice code, or as a QR.
 - **Orbits.** A 12-hour visibility forecast and upcoming satellite passes.
 - **Mock location.** Set a fake position for testing other apps.
 - **No ads, no data collection.**

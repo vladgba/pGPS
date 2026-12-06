@@ -23,6 +23,7 @@ import android.widget.Toast;
 
 import x.vladgba.gps.R;
 import x.vladgba.gps.coords.CoordinateParser;
+import x.vladgba.gps.coords.Maidenhead;
 import x.vladgba.gps.coords.TextCode;
 import x.vladgba.gps.coords.VoiceCode;
 import x.vladgba.gps.gnss.GnssMonitor;
@@ -43,6 +44,7 @@ final class VoiceCodePage implements Page {
     private static final String PREFS = "codes";
     private static final String KEY_PRECISE = "precise";
     private static final TextCode.Range[] TEXT_RANGES = {TextCode.Range.GLOBAL, TextCode.Range.REGIONAL, TextCode.Range.LOCAL};
+    private static final int[] MAIDENHEAD_LENGTHS = {6, 12};
 
     private final Activity activity;
     private final SharedPreferences prefs;
@@ -56,6 +58,7 @@ final class VoiceCodePage implements Page {
     private final TextView[] codes = new TextView[VoiceCode.Tier.values().length];
     private final TextView[] spoken = new TextView[VoiceCode.Tier.values().length];
     private final TextView[] ranges = new TextView[VoiceCode.Tier.values().length];
+    private final TextView[] maidenheadCodes = new TextView[MAIDENHEAD_LENGTHS.length];
     private final EditText input;
     private final TextView result;
     private final LinearLayout resultActions;
@@ -83,6 +86,25 @@ final class VoiceCodePage implements Page {
         sourceReset = borderless(R.string.vc_use_my_position, v -> setSource(null));
         header.addView(sourceReset);
         list.addView(header);
+
+        // ---- Amateur-radio grid locators and their common extensions ----
+        list.addView(groupTitle(R.string.mh_title));
+        TextView maidenheadNote = text(12, R.color.text_secondary);
+        maidenheadNote.setText(R.string.mh_about);
+        list.addView(maidenheadNote);
+        for (int i = 0; i < MAIDENHEAD_LENGTHS.length; i++) {
+            final int length = MAIDENHEAD_LENGTHS[i];
+            TextView label = text(14, R.color.text_secondary);
+            label.setText(activity.getString(R.string.mh_length, length));
+            list.addView(label);
+            maidenheadCodes[i] = text(26, R.color.text_primary);
+            maidenheadCodes[i].setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+            maidenheadCodes[i].setTextIsSelectable(true);
+            list.addView(maidenheadCodes[i]);
+            list.addView(actions(v -> copy(maidenheadCode(length)),
+                    v -> shareText(maidenheadCode(length)),
+                    v -> showQr(maidenheadCode(length), maidenheadCode(length))));
+        }
 
         // ---- Text codes (messages) ----
         list.addView(groupTitle(R.string.tc_title));
@@ -209,6 +231,9 @@ final class VoiceCodePage implements Page {
                     : activity.getString(R.string.vc_range_short, tiers[i].syllables,
                     Format.distance(tiers[i].rangeMeters()), Format.distance(tiers[i].rangeMetersEastWest(lat))));
         }
+        for (int i = 0; i < maidenheadCodes.length; i++) {
+            maidenheadCodes[i].setText(p == null ? Format.NONE : Maidenhead.encode(p[0], p[1], MAIDENHEAD_LENGTHS[i]));
+        }
     }
 
     // ---- Precision ----------------------------------------------------------------------------
@@ -245,6 +270,11 @@ final class VoiceCodePage implements Page {
     private String voiceCode(VoiceCode.Tier tier) {
         double[] p = sourcePosition();
         return p == null ? null : VoiceCode.encode(p[0], p[1], tier);
+    }
+
+    private String maidenheadCode(int length) {
+        double[] p = sourcePosition();
+        return p == null ? null : Maidenhead.encode(p[0], p[1], length);
     }
 
     private boolean noPosition(String code) {
@@ -336,13 +366,17 @@ final class VoiceCodePage implements Page {
         double[] p;
 
         VoiceCode.Decoded voice = VoiceCode.looksLike(payload) ? VoiceCode.decode(payload, refLat, refLon) : null;
-        TextCode.Decoded textCode = voice != null && voice.ok() ? null : TextCode.decode(payload, refLat, refLon);
+        boolean maidenhead = Maidenhead.looksLike(payload);
+        TextCode.Decoded textCode = (voice != null && voice.ok()) || maidenhead ? null : TextCode.decode(payload, refLat, refLon);
         if (voice != null && voice.ok()) {
             p = new double[]{voice.latitude, voice.longitude};
             label = activity.getString(R.string.vc_tier_label, tierName(voice.tier));
             if (voice.tier != VoiceCode.Tier.GLOBAL && VoiceCode.windowFraction(voice, refLat, refLon) > EDGE_FRACTION) {
                 warning = activity.getString(R.string.vc_edge_warning, tierName(voice.tier), Format.distance(voice.tier.rangeMeters()));
             }
+        } else if (maidenhead) {
+            p = Maidenhead.decode(payload);
+            label = activity.getString(R.string.mh_decoded);
         } else if (textCode != null && textCode.ok()) {
             p = new double[]{textCode.latitude, textCode.longitude};
             label = activity.getString(R.string.tc_tier_label, rangeName(textCode.tier.range),
@@ -393,6 +427,7 @@ final class VoiceCodePage implements Page {
         for (String token : tokens) {
             String t = token.replaceAll("^[(\\[\"']+|[)\\]\"',.;:!?]+$", "");
             if (t.toLowerCase(Locale.ROOT).startsWith("geo:")) return t;
+            if (t.length() >= 4 && Maidenhead.looksLike(t)) return t;
             if (VoiceCode.looksLike(t)) {
                 if (VoiceCode.decode(t, refLat, refLon).ok()) return t;
                 if (shaped == null) shaped = t;

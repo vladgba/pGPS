@@ -50,6 +50,7 @@
     <string name="label_mgrs">MGRS</string>
     <string name="label_bng">British National Grid</string>
     <string name="label_plus_code">Plus Code</string>
+    <string name="label_maidenhead">Maidenhead locator (6 characters)</string>
     <string name="label_voice_code">Voice code</string>
     <string name="format_pair">%1$s  %2$s</string>
     <string name="format_two_lines">%1$s
@@ -261,7 +262,7 @@
 
     <!-- Voice code -->
     <string name="tool_voice_code">Location codes</string>
-    <string name="tool_voice_code_desc">Compact text codes for messages, speakable voice codes, QR</string>
+    <string name="tool_voice_code_desc">Maidenhead locators and pGPS text/voice codes, with copy, share and QR</string>
     <string name="vc_source_me">My position</string>
     <string name="vc_source_waypoint">Waypoint: %1$s</string>
     <string name="vc_use_my_position">Use my position</string>
@@ -277,12 +278,16 @@
     <string name="vc_share_text_global">My position (voice code): %1$s\nSay: %2$s\n%3$s</string>
     <string name="vc_share_text_short">My position (short voice code, decode near me): %1$s\nSay: %2$s\n%3$s</string>
     <string name="vc_decode_title">Decode a received code</string>
-    <string name="vc_decode_hint">Text code, voice code or coordinates</string>
+    <string name="vc_decode_hint">Text code, voice code, Maidenhead or coordinates</string>
     <string name="vc_decode">Decode</string>
     <string name="vc_any_format">Coordinates</string>
     <string name="vc_tier_label">%1$s voice code ✓ check OK</string>
     <string name="vc_from_me">%1$s from me · %2$s</string>
-    <string name="vc_not_recognised">Not recognised: use a text code, a voice code, decimal degrees, UTM, MGRS, a Plus Code or a geo: link.</string>
+    <string name="vc_not_recognised">Not recognised: use a text code, a voice code, Maidenhead, decimal degrees, UTM, MGRS, a Plus Code or a geo: link.</string>
+    <string name="mh_title">Maidenhead locators</string>
+    <string name="mh_about">The 6-character locator is the standard grid. The 12-character locator uses a common extension that may vary between apps. Decoding gives the cell centre, not the exact position. Maidenhead has no checksum.</string>
+    <string name="mh_length">%1$d characters</string>
+    <string name="mh_decoded">Maidenhead locator (cell centre)</string>
     <string name="vc_err_checksum">✗ Check failed: at least one syllable is wrong. Ask for it again.</string>
     <string name="vc_err_length">✗ Wrong length: voice codes have 5, 7 or 9 syllables.</string>
     <string name="vc_err_reference">✗ This short code needs your own position. Wait for a fix, or ask for the global code.</string>
@@ -291,10 +296,10 @@
     <string name="vc_edge_warning">⚠ Near the edge of the %1$s code\'s range (about ±%2$s). If the sender may be further away than that, this is the wrong place: ask for the global code.</string>
     <string name="vc_save_waypoint">Save as waypoint</string>
     <string name="vc_waypoint_name">Received %1$s</string>
-    <string name="vc_about">Text codes use 0–9 and A–Z without I, L, O, U (5 bits per character); reading ignores case, spaces and dashes and treats O as 0 and I or L as 1. Voice codes use 64 syllables (16 consonants × a e i o). Global codes work anywhere; regional and local codes are shorter and are completed with the reader\'s own position. Every code has a built-in check that rejects any single wrong character or syllable. These are pGPS\' own formats.</string>
+    <string name="vc_about">Maidenhead locators have no checksum. pGPS text and voice codes are app-specific, not standardized or interchangeable with other code systems. Text codes use 0–9 and A–Z without I, L, O, U (5 bits per character); reading ignores case, spaces and dashes and treats O as 0 and I or L as 1. Voice codes use 64 syllables (16 consonants × a e i o). Global codes work anywhere; regional and local codes are shorter and are completed with the reader\'s own position. Each pGPS code has a built-in check that rejects any single wrong character or syllable.</string>
     <string name="wp_share_voice">Share as location code</string>
-    <string name="vc_title">Voice code (for speaking)</string>
-    <string name="tc_title">Text code (for messages)</string>
+    <string name="vc_title">pGPS voice code (app-specific)</string>
+    <string name="tc_title">pGPS text code (app-specific)</string>
     <string name="tc_precision">Precision</string>
     <string name="tc_standard">10 m</string>
     <string name="tc_precise">3 m</string>
